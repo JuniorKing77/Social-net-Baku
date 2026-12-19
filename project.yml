@@ -1,0 +1,39 @@
+name: EldarKeyboard
+options:
+  bundleIdPrefix: com.eldar
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  EldarKeyboard:
+    type: application
+    platform: iOS
+    sources:
+      - EldarKeyboard
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.eldar.EldarKeyboard
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        SWIFT_VERSION: 5.0
+        TARGETED_DEVICE_FAMILY: "1,2"
+    dependencies:
+      - target: EldarKeyboardKeyboard
+        embed: true
+  EldarKeyboardKeyboard:
+    type: app-extension
+    platform: iOS
+    sources:
+      - EldarKeyboardKeyboard
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.eldar.EldarKeyboard.keyboard
+        PRODUCT_NAME: EldarKeyboardKeyboard
+        INFOPLIST_KEY_NSExtension_NSExtensionPointIdentifier: com.apple.keyboard-service
+        INFOPLIST_KEY_NSExtension_NSExtensionPrincipalClass: "$(PRODUCT_MODULE_NAME).KeyboardViewController"
+        INFOPLIST_KEY_NSExtensionAttributes_PrimaryLanguage: "en"
+        INFOPLIST_KEY_NSExtensionAttributes_IsASCIICapable: YES
+        INFOPLIST_KEY_NSExtensionAttributes_RequestsOpenAccess: YES
+        SWIFT_VERSION: 5.0
+        APPLICATION_EXTENSION_API_ONLY: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
